@@ -13,7 +13,7 @@ My work sits at the intersection of stochastic calculus, low-latency systems eng
   Implementation of option pricing frameworks and interest rate term-structure models-from Cox-Ross-Rubinstein (CRR) binomial trees and variance-reduced Monte Carlo engines to Vasicek and Cox-Ingersoll-Ross (CIR) short-rate models. Strong focus on calibration stability, numerical convergence, and Greeks sensitivity analysis.
 
 - **Systematic Trading & Quantitative Risk**  
-  Architecture of event-driven backtesting engines and portfolio optimization frameworks (Markowitz, Black-Litterman, Risk Parity) incorporating realistic market frictions such as bid-ask spreads, slippage, and turnover constraints. On the risk side, I model tail exposure using parametric/historical VaR, CVaR, stress testing, Gaussian Mixture Models (GMM) for regime detection, and credit risk metrics (PD/LGD/EAD).
+  Walk-forward backtesting engines and portfolio optimization frameworks (Markowitz, Black-Litterman, Risk Parity) incorporating transaction costs and turnover. On the risk side, I model tail exposure using parametric/historical VaR, CVaR, stress testing, Gaussian Mixture Models (GMM) for regime detection, and credit risk metrics (PD/LGD/EAD).
 
 - **Quantitative Infrastructure & Low-Latency Engineering**  
   Design of modular software backbones that take research from prototype to production: asynchronous event loops, REST APIs for real-time model serving, containerized microservices (Docker), and automated CI/CD pipelines. I pair **Python** for rapid statistical prototyping with **C++** for performance-critical pricing and simulation kernels.
@@ -34,21 +34,21 @@ My work sits at the intersection of stochastic calculus, low-latency systems eng
 
 ## Selected Projects & Research
 
-### 1. Event-Driven Multi-Asset Systematic Backtesting Engine
-Architected a modular, event-driven simulation and risk engine designed to eliminate look-ahead bias and mirror live execution environments:
-- Built an asynchronous event queue orchestrating market data ticks, alpha signal generation, portfolio allocation, and order routing.
-- Integrated realistic execution modeling accounting for transaction costs, bid-ask spreads, slippage, and dynamic position sizing.
-- Automated post-trade risk and performance attribution (Sharpe, Sortino, Maximum Drawdown, VaR/CVaR, and factor exposures).
+### 1. [Walk-Forward Portfolio Allocation Backtest](https://github.com/Soukroumde4623/walkforward-portfolio) (Python)
+Out-of-sample comparison of seven allocation methods on 20 US stocks, 1992 to 2022:
+- Implemented minimum variance, maximum Sharpe, risk parity, HRP and Black-Litterman, with Ledoit-Wolf covariance shrinkage.
+- Built a monthly rebalancing engine with proportional transaction costs, one-day execution lag and a test against look-ahead bias.
+- Tested Sharpe ratio differences with a stationary bootstrap: no method significantly beats equal weight.
 
-### 2. Derivatives Pricing & Short-Rate Modeling Library (C++ / Python)
+### 2. [Derivatives Pricing & Short-Rate Modeling Library](https://github.com/Soukroumde4623/ratepricer) (C++ / Python)
 Engineered a quantitative pricing library for vanilla/exotic options and interest rate dynamics:
 - Implemented CRR binomial lattices and Monte Carlo engines with variance reduction techniques (antithetic variates, control variates).
 - Modeled short-rate dynamics using **Vasicek** and **CIR** stochastic differential equations, including yield curve calibration and finite-difference Greeks computation.
 
-### 3. Production-Grade Credit Risk Scoring Infrastructure
-Designed and deployed a full-stack credit risk decision pipeline simulating institutional underwriting workflows:
-- Benchmarked seven classification architectures (Logistic Regression, Random Forests, XGBoost) using custom SMOTE resampling to address severe class imbalance.
-- Exposed real-time Probability of Default (PD) inference via a containerized REST API (Docker, Nginx) paired with an interactive monitoring interface.
+### 3. [Personal Loan Acceptance Scoring](https://github.com/Soukroumde4623/Credit-Risk) (joint project)
+Full-stack application predicting which bank customers accept a personal loan offer:
+- Benchmarked a Gaussian Mixture Model against six classifiers (including Logistic Regression, Random Forest and Gradient Boosting) using custom SMOTE resampling to address class imbalance.
+- Exposed real-time acceptance probabilities via a containerized REST API (Docker, Nginx) paired with an interactive dashboard.
 
 ### 4. FinSent Financial NLP & Sentiment Alpha Pipeline
 Developed an alternative-data pipeline extracting directional market signals from financial news streams:
