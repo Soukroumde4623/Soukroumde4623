@@ -45,17 +45,35 @@ Engineered a quantitative pricing library for vanilla/exotic options and interes
 - Implemented CRR binomial lattices and Monte Carlo engines with variance reduction techniques (antithetic variates, control variates).
 - Modeled short-rate dynamics using **Vasicek** and **CIR** stochastic differential equations, including yield curve calibration and finite-difference Greeks computation.
 
-### 3. [Personal Loan Acceptance Scoring](https://github.com/Soukroumde4623/Credit-Risk) (joint project)
+### 3. [Volatility Forecasting & Volatility-Target Index](https://github.com/Soukroumde4623/volatility-target-index) (Python)
+Seven volatility forecasts compared out of sample on the S&P 500 since 1993, then used to run a 10% volatility index:
+- Estimated GARCH and GJR-GARCH by quasi-maximum likelihood, alongside EWMA, HAR and VIX-based forecasts.
+- Compared forecasts with QLIKE losses and Diebold-Mariano tests: GARCH-type models significantly beat EWMA.
+- Built index rules with exposure cap, execution lag, trading buffer and transaction costs.
+
+### 4. [XVA Engine for Interest Rate Swaps](https://github.com/Soukroumde4623/xva-engine) (Python)
+Counterparty exposure and CVA, DVA and FVA on a netted swap portfolio:
+- Simulated exposures under a Hull-White model fitted to the US Treasury curve, checked against closed-form swaption prices.
+- Modeled netting, margin calls with a 10-day margin period of risk, and wrong-way risk.
+- Bootstrapped default curves from CDS spreads (illustrative) and computed CVA sensitivities.
+
+### 5. [PD Model & Validation](https://github.com/Soukroumde4623/pd-model-validation) (Python)
+Probability of default model on 30,000 credit card clients, following the steps of a bank's internal model:
+- Built a weight-of-evidence scorecard and a 7-grade rating scale with a margin of conservatism.
+- Validated discrimination and calibration out of sample (AUC 0.757, DeLong intervals, Jeffreys and Hosmer-Lemeshow tests).
+- Implemented Basel IRB risk weights, checked against the Basel Committee's published examples.
+
+### 6. [Personal Loan Acceptance Scoring](https://github.com/Soukroumde4623/Credit-Risk) (joint project)
 Full-stack application predicting which bank customers accept a personal loan offer:
 - Benchmarked a Gaussian Mixture Model against six classifiers (including Logistic Regression, Random Forest and Gradient Boosting) using custom SMOTE resampling to address class imbalance.
 - Exposed real-time acceptance probabilities via a containerized REST API (Docker, Nginx) paired with an interactive dashboard.
 
-### 4. FinSent Financial NLP & Sentiment Alpha Pipeline
+### 7. FinSent Financial NLP & Sentiment Alpha Pipeline
 Developed an alternative-data pipeline extracting directional market signals from financial news streams:
 - Fine-tuned **FinBERT** on domain-specific financial corpora to score institutional news flow in real time.
 - Deployed an API-driven inference service feeding time-series sentiment indicators for systematic strategy integration.
 
-### 5. Empirical Asset Pricing Research
+### 8. Empirical Asset Pricing Research
 Co-authoring an empirical finance paper titled *"Do Traditional Asset Pricing Models Explain Bank Valuation in Emerging Green Finance Markets?"* (currently under peer review), investigating multi-factor pricing anomalies and valuation dynamics across emerging-market banking equities.
 
 ---
