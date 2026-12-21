@@ -63,17 +63,29 @@ Probability of default model on 30,000 credit card clients, following the steps 
 - Validated discrimination and calibration out of sample (AUC 0.757, DeLong intervals, Jeffreys and Hosmer-Lemeshow tests).
 - Implemented Basel IRB risk weights, checked against the Basel Committee's published examples.
 
-### 6. [Personal Loan Acceptance Scoring](https://github.com/Soukroumde4623/Credit-Risk) (joint project)
+### 6. [Cross-Sectional Alpha Research](https://github.com/Soukroumde4623/cross-sectional-alpha) (Python)
+Six classic equity signals tested on about 1,100 NASDAQ stocks, with hypotheses fixed in advance:
+- Built rank-normalised, beta-neutral scores, including a reversal signal on PCA residual returns.
+- Measured rank ICs with Newey-West t-statistics, corrected for multiple testing (Holm), with costs and turnover.
+- Kept a 2022-2023 holdout period: only one signal out of six survived, both reversal signals vanished.
+
+### 7. [Backtest Overfitting](https://github.com/Soukroumde4623/backtest-overfitting) (Python)
+Statistical tests that separate a real trading edge from the luck of trying many strategies:
+- Implemented the Deflated Sharpe ratio, the probability of backtest overfitting, White's Reality Check and Hansen's SPA.
+- Checked their false-discovery rate and power by simulation: a naive test finds an edge in pure noise 99% of the time after 100 trials.
+- Applied them to 126 timing rules on the S&P 500: no evidence of skill against buy and hold at equal risk.
+
+### 8. [Personal Loan Acceptance Scoring](https://github.com/Soukroumde4623/Credit-Risk) (joint project)
 Full-stack application predicting which bank customers accept a personal loan offer:
 - Benchmarked a Gaussian Mixture Model against six classifiers (including Logistic Regression, Random Forest and Gradient Boosting) using custom SMOTE resampling to address class imbalance.
 - Exposed real-time acceptance probabilities via a containerized REST API (Docker, Nginx) paired with an interactive dashboard.
 
-### 7. FinSent Financial NLP & Sentiment Alpha Pipeline
+### 9. FinSent Financial NLP & Sentiment Alpha Pipeline
 Developed an alternative-data pipeline extracting directional market signals from financial news streams:
 - Fine-tuned **FinBERT** on domain-specific financial corpora to score institutional news flow in real time.
 - Deployed an API-driven inference service feeding time-series sentiment indicators for systematic strategy integration.
 
-### 8. Empirical Asset Pricing Research
+### 10. Empirical Asset Pricing Research
 Co-authoring an empirical finance paper titled *"Do Traditional Asset Pricing Models Explain Bank Valuation in Emerging Green Finance Markets?"* (currently under peer review), investigating multi-factor pricing anomalies and valuation dynamics across emerging-market banking equities.
 
 ---
