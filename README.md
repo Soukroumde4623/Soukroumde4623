@@ -75,17 +75,23 @@ Statistical tests that separate a real trading edge from the luck of trying many
 - Checked their false-discovery rate and power by simulation: a naive test finds an edge in pure noise 99% of the time after 100 trials.
 - Applied them to 126 timing rules on the S&P 500: no evidence of skill against buy and hold at equal risk.
 
-### 8. [Personal Loan Acceptance Scoring](https://github.com/Soukroumde4623/Credit-Risk) (joint project)
+### 8. [VaR & Expected Shortfall Backtesting](https://github.com/Soukroumde4623/var-backtesting) (Python)
+Six market risk models forecasting daily VaR and Expected Shortfall on the S&P 500, 1994 to 2022, tested like a model validation team would:
+- Implemented historical simulation, EWMA, GARCH(1,1) with Student t errors and filtered historical simulation, with a test against look-ahead bias.
+- Ran Kupiec, Christoffersen, Basel traffic light and Du-Escanciano ES backtests, each checked against an independent reference.
+- Found that every model underestimates the risk: only filtered historical simulation passes the VaR tests at 97.5%.
+
+### 9. [Personal Loan Acceptance Scoring](https://github.com/Soukroumde4623/Credit-Risk) (joint project)
 Full-stack application predicting which bank customers accept a personal loan offer:
 - Benchmarked a Gaussian Mixture Model against six classifiers (including Logistic Regression, Random Forest and Gradient Boosting) using custom SMOTE resampling to address class imbalance.
 - Exposed real-time acceptance probabilities via a containerized REST API (Docker, Nginx) paired with an interactive dashboard.
 
-### 9. FinSent Financial NLP & Sentiment Alpha Pipeline
+### 10. FinSent Financial NLP & Sentiment Alpha Pipeline
 Developed an alternative-data pipeline extracting directional market signals from financial news streams:
 - Fine-tuned **FinBERT** on domain-specific financial corpora to score institutional news flow in real time.
 - Deployed an API-driven inference service feeding time-series sentiment indicators for systematic strategy integration.
 
-### 10. Empirical Asset Pricing Research
+### 11. Empirical Asset Pricing Research
 Co-authoring an empirical finance paper titled *"Do Traditional Asset Pricing Models Explain Bank Valuation in Emerging Green Finance Markets?"* (currently under peer review), investigating multi-factor pricing anomalies and valuation dynamics across emerging-market banking equities.
 
 ---
